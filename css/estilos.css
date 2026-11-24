@@ -1,0 +1,112 @@
+/* ============================================================
+   Última Burbuja · TP4 ABM — hoja de estilos
+   Misma identidad visual que el juego: océano oscuro + coral.
+   ============================================================ */
+:root{
+  --fondo: #050f17;
+  --panel: #0c1e28;
+  --panel-2: #10293a;
+  --borde: rgba(159,195,201,0.16);
+  --texto: #e6f1f1;
+  --suave: #9fc3c9;
+  --coral: #ff8552;
+  --coral-claro: #ffb18c;
+  --ok: #5fd1a6;
+  --error: #ff6b6b;
+  --radio: 12px;
+}
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  background: radial-gradient(circle at 50% 0%, #0d2a37 0%, var(--fondo) 62%) fixed;
+  color: var(--texto);
+  font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+h1{
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem; margin: 0 0 4px; letter-spacing: 0.01em;
+}
+a{ color: inherit; }
+
+/* ---- Navegación ---- */
+.barra{ border-bottom: 1px solid var(--borde); background: rgba(5,15,23,0.7); backdrop-filter: blur(6px); }
+.barra-interna{
+  max-width: 980px; margin: 0 auto; padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.marca{
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 1.25rem; text-decoration: none;
+}
+.marca span{ color: var(--coral); font-family: 'Inter', sans-serif; font-weight: 500; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin-left: 8px; }
+.barra nav{ display: flex; gap: 6px; }
+.barra nav a{ text-decoration: none; color: var(--suave); padding: 8px 14px; border-radius: 999px; font-size: .92rem; }
+.barra nav a:hover{ color: var(--texto); }
+.barra nav a.activo{ background: var(--panel-2); color: var(--texto); }
+
+/* ---- Contenedor ---- */
+.contenedor{ width: 100%; max-width: 980px; margin: 0 auto; padding: 32px 24px 48px; flex: 1; }
+.encabezado-seccion{ display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.subtitulo{ color: var(--suave); margin: 0 0 24px; font-size: .95rem; }
+.encabezado-seccion .subtitulo{ margin: 0; }
+
+/* ---- Avisos ---- */
+.aviso{ padding: 12px 16px; border-radius: var(--radio); margin-bottom: 24px; font-size: .95rem; border: 1px solid; }
+.aviso-ok{ background: rgba(95,209,166,0.1); border-color: rgba(95,209,166,0.4); color: var(--ok); }
+.aviso-error{ background: rgba(255,107,107,0.1); border-color: rgba(255,107,107,0.4); color: var(--error); }
+
+/* ---- Botones ---- */
+.btn{
+  display: inline-block; cursor: pointer; text-decoration: none;
+  background: var(--coral); color: #2a0f05; font: 600 .92rem 'Inter', sans-serif;
+  padding: 10px 18px; border: 0; border-radius: 10px; transition: transform .1s, filter .15s;
+}
+.btn:hover{ filter: brightness(1.08); transform: translateY(-1px); }
+.btn-sec{ background: var(--panel-2); color: var(--texto); border: 1px solid var(--borde); }
+.btn-peligro{ background: transparent; color: var(--error); border: 1px solid rgba(255,107,107,0.45); }
+.btn-chico{ padding: 6px 12px; font-size: .82rem; }
+
+/* ---- Tabla ---- */
+.tabla-wrap{ overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--panel); }
+.tabla{ width: 100%; border-collapse: collapse; min-width: 720px; }
+.tabla th, .tabla td{ padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla th{ font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); font-weight: 600; background: var(--panel-2); }
+.tabla tbody tr:last-child td{ border-bottom: 0; }
+.tabla tbody tr:hover{ background: rgba(255,255,255,0.025); }
+.tabla .num{ text-align: right; font-variant-numeric: tabular-nums; }
+.tabla .pos{ color: var(--coral-claro); font-weight: 600; width: 40px; }
+.acciones{ display: flex; gap: 8px; align-items: center; }
+.acciones form{ margin: 0; }
+.chip{ padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+.chip-victoria{ background: rgba(95,209,166,0.14); color: var(--ok); }
+.chip-derrota{ background: rgba(255,107,107,0.12); color: #ff9a9a; }
+.vacio{ padding: 32px; text-align: center; color: var(--suave); border: 1px dashed var(--borde); border-radius: var(--radio); }
+
+/* ---- Formulario ---- */
+.formulario{
+  background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 28px; max-width: 640px;
+}
+.campo{ margin-bottom: 20px; flex: 1; }
+.fila{ display: flex; gap: 20px; }
+label{ display: block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); margin-bottom: 8px; font-weight: 600; }
+input[type=text], input[type=number], input[type=date], select{
+  width: 100%; padding: 11px 14px; font: 400 .95rem 'Inter', sans-serif;
+  background: var(--fondo); color: var(--texto);
+  border: 1px solid var(--borde); border-radius: 10px;
+}
+input:focus, select:focus{ outline: 2px solid var(--coral); outline-offset: 1px; }
+small{ display: block; margin-top: 6px; color: var(--suave); font-size: .8rem; }
+.error{ color: var(--error); font-size: .85rem; margin: 6px 0 0; }
+.botones{ display: flex; gap: 12px; margin-top: 8px; }
+
+/* ---- Pie ---- */
+.pie{ border-top: 1px solid var(--borde); text-align: center; padding: 20px; color: var(--suave); font-size: .82rem; }
+.pie p{ margin: 0; }
+
+@media (max-width: 600px){
+  .fila{ flex-direction: column; gap: 0; }
+  h1{ font-size: 1.6rem; }
+}
